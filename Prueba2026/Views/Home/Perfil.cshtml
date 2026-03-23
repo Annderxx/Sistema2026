@@ -1,0 +1,77 @@
+﻿@model Prueba2026.Models.Usuario
+@{
+    ViewData["Title"] = "Mi Perfil";
+}
+
+<div class="container py-4">
+    
+    <div class="mb-4">
+        <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left me-1"></i> Volver al Inicio
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0" style="border-radius: 20px;">
+                
+                <div class="card-header bg-white border-0 pt-4 pb-0 text-center">
+                    <div class="d-inline-block bg-primary bg-opacity-10 text-primary rounded-circle p-4 mb-3">
+                        <i class="bi bi-person-badge" style="font-size: 3rem;"></i>
+                    </div>
+                    <h3 class="fw-bold mb-0">@Model.Nombre @Model.Apellido</h3>
+                    <p class="text-muted">Ciudadano Registrado</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <h5 class="fw-bold mb-4 border-bottom pb-2">Información Personal</h5>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="text-muted small fw-bold mb-1">TIPO Y NÚMERO DE DOCUMENTO</label>
+                            <div class="p-2 bg-light rounded">
+                                <i class="bi bi-card-heading text-primary me-2"></i>
+                                <span class="fw-medium">@Model.TipoDocumento - @Model.Documento</span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="text-muted small fw-bold mb-1">FECHA DE NACIMIENTO</label>
+                            <div class="p-2 bg-light rounded">
+                                <i class="bi bi-calendar3 text-primary me-2"></i>
+                                <span class="fw-medium">@Model.FechaNacimiento.ToString("dd/MM/yyyy")</span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="text-muted small fw-bold mb-1">CORREO ELECTRÓNICO</label>
+                            <div class="p-2 bg-light rounded">
+                                <i class="bi bi-envelope text-primary me-2"></i>
+                                <span class="fw-medium">@Model.Correo</span>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="text-muted small fw-bold mb-1">TELÉFONO DE CONTACTO</label>
+                            <div class="p-2 bg-light rounded">
+                                <i class="bi bi-telephone text-primary me-2"></i>
+                                <span class="fw-medium">@(string.IsNullOrEmpty(Model.Telefono) ? "No registrado" : Model.Telefono)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3 rounded" style="background-color: var(--secondary); color: white;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1 fw-bold"><i class="bi bi-shield-check me-2"></i>Estado de Cuenta</h6>
+                                <small class="opacity-75">Su cuenta se encuentra activa y verificada en el sistema.</small>
+                            </div>
+                            <span class="badge bg-success px-3 py-2 rounded-pill">Activa</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
